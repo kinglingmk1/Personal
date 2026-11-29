@@ -1,291 +1,259 @@
+:root {
+  --bg: #111827;
+  --surface: rgba(17, 24, 39, 0.72);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #67e8f9;
+  --accent-strong: #22d3ee;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-	font-family: Arial; /** Set full pages word in arial. **/
-	background: #303841;/** Set the color same like discord default mode color. **/
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-#backgroundColour {
-	background: grey;	/** Set top title in grey. **/
-	border-radius: 8px;	/** Set side of title looks sleek. **/
-	margin: 5px;	/** set all 4 side in 5px (Look's good for me) **/
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
-#WebImages {
-	border: 1px solid black; /** Set side thickness. **/
-	border-radius: 8px;	/** Set side of title looks sleek then sleek. **/
-	padding: 15px;
-	display: flex; /** display in flex **/
+
+.site-header {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  left: 50%;
+  width: min(1180px, calc(100% - 36px));
+  min-height: 68px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 8px 12px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
-#tt0 { padding-right: 50px; } /** To separate Calculator Club | How to used | Contact Us | Creator Saids**/
-#tt1, #tt2, #tt3 {
-padding-top: 32px; /** Align position top title **/
-color:black;				/** Make text black **/
-text-decoration:none;	/** Remove underline **/
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-right: auto;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
-#tt1 b:hover, #tt2 b:hover, #tt3 b:hover { /**Mouse hit**/
-	background-color: #4CAF50; /** Light green? **/
-	text-decoration:none;	/**Remove underline**/
-  transition-duration: 0.4s; /** Smooth the button background show **/
-  box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
-  /** Show shadow when click **/
+
+.brand-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--border);
 }
-a:hover{
-	/** Remove text underline and make text black **/
-	text-decoration:none;
-	color:black;
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
-a { text-decoration:none /** Remove text underline **/}
-#button { /* Calculator button */
-  background-color: grey;
-  color: white; /* Make button number and symbol to black */
-  text-align: center; /* Make button text be center */
-  width: 100%; /* Set button width full of the table */
+
+.nav-links a {
+  padding: 10px 13px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: 180ms ease;
 }
-table {
-	margin: auto; /* Use auto looks good */
-	width: 50%;
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
 }
-table, th, td {
-  border: 1px solid white;
-  border-collapse: collapse;
+
+.nav-social {
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
 }
-th, td { background-color: grey; }
-#button:hover{ /* Calculator button click effect */
-	background: #96D4D4;
-  transition-duration: 0.4s;
-  box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
+
+.nav-social a {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: 180ms ease;
 }
-#button:active { background: black; } /* After click button change to black */
-#HiddenMenu { display: none; }
-#HiddenMenu2 { display: none; }
-#icon{
-  position:absolute;
+
+.nav-social a:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-social img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 14, 26, 0.96) 0%, rgba(9, 14, 26, 0.68) 48%, rgba(9, 14, 26, 0.18) 100%),
+    linear-gradient(0deg, rgba(9, 14, 26, 0.55), transparent 40%);
+}
+
+.hero-content {
+  position: relative;
   z-index: 2;
-  left: 800px;
-  top:25px;
-  padding-top: 15px; /** Align position top title **/
-}
-#icon2{
-  position:absolute;
-  z-index: 2;
-  left: 900px;
-  top:25px;
-  padding-top: 22px; /** Align position top title **/
-}
-@media only screen and (max-width: 1920px) {
- #HiddenMenu { display: none; }
- #HiddenMenu2 { display: none; }
-  #icon{
-    position:absolute;
-    z-index: 2;
-    left: 800px;
-    top:25px;
-    padding-top: 15px; /** Align position top title **/
- }
- #icon2{
-  position:absolute;
-    z-index: 2;
-    left: 900px;
-    top:25px;
-    padding-top: 22px; /** Align position top title **/
- }
-}
-@media only screen and (max-width: 1280px) {
- #HiddenMenu {
-	padding: 16px;
- 	display: flex;
-  position:absolute;
-    z-index: 2;
-    left: 500px;
-    top:25px;
- }
- #tt2 { display: none; }
- #tt3 { display: none; }
- #icon{
-    position:absolute;
-    z-index: 2;
-    left: 650px;
-    top:25px;
-    padding-top: 15px; /** Align position top title **/
- }
- #icon2{
-  position:absolute;
-    z-index: 2;
-    left: 750px;
-    top:25px;
-    padding-top: 22px; /** Align position top title **/
- }
-}
-@media only screen and (max-width: 1024px) {
- #HiddenMenu { display: none; }
- #HiddenMenu2 {
-	padding: 16px;
- 	display: inline-block;
-  position:absolute;
-    z-index: 2;
-    left: 400px;
-    top:25px;
- }
- #tt1 { display: none; }
- #tt2 { display: none; }
- #tt3 { display: none; }
- #icon{ display: none; }
- #icon2{ display: none; }
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+  padding-top: 80px;
 }
 
-/*Hidden Main*/
-.SubMain li{ 
- overflow: hidden;
- height: 0px;
- transition: height 500ms;
-}
-.SubMain2 li{ 
- overflow: hidden;
- height: 0px;
- transition: height 500ms;
-}
-#HiddenMenu2 li:hover .SubMain2 li{ height: 40px; }
-.Hidden ul{ list-style: none; display:inline; }
-#HiddenMenu2 li:hover, #HiddenMenu li:hover{ color: red; }
-.SubMain2 li:hover, .SubMain li:hover{ background: #4CAF50; }
-#HiddenMenu li:hover .SubMain li{ height: 40px; }
-
-/* Rotate the triangle */
-.rotate img:hover{
-  transform: rotate(90deg);
-  transition-property: transform;
-  transition-duration: 0.2s;
-}
-.rotate img{
-  transition-property: transform;
-  transition-duration: 0.2s;
+.eyebrow {
+  display: inline-flex;
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.08);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-/*How To Used*/
-.HowToBasicsTitle {
-  background: grey; /** Set top title in grey. **/
-  border-radius: 8px; /** Set side of title looks sleek. **/
-  margin: 5px;  /** set all 4 side in 5px (Look's good for me) **/
-  border: 1px solid black; /** Set side thickness. **/
-  border-radius: 8px; /** Set side of title looks sleek then sleek. **/
-  padding: 15px;
-  display: flex; /** display in flex **/
-}
-.HowToBasics {
-  background: grey; /** Set top title in grey. **/
-  border-radius: 8px; /** Set side of title looks sleek. **/
-  margin: 5px;  /** set all 4 side in 5px (Look's good for me) **/
-  border: 1px solid black; /** Set side thickness. **/
-  border-radius: 8px; /** Set side of title looks sleek then sleek. **/
-  padding: 15px;
-  display: flex; /** display in flex **/
-}
-.HowToBasicsTable {
-  font-size: 20px;
-  text-align: center;
-  width: 50%;
-}
-.HowToBasicsTable img {
-  size: 30px;
+.hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(52px, 7vw, 92px);
+  line-height: 0.96;
+  letter-spacing: -0.065em;
 }
 
-/*Reference*/
-.Ref {
-  background: grey; /** Set top title in grey. **/
-  border-radius: 8px; /** Set side of title looks sleek. **/
-  margin: 5px;  /** set all 4 side in 5px (Look's good for me) **/
-  border: 1px solid black; /** Set side thickness. **/
-  border-radius: 8px; /** Set side of title looks sleek then sleek. **/
-  padding: 15px;
-  display: flex; /** display in flex **/
-  font-weight: bold;
-}
-.RefTitle {
-  background: grey; /** Set top title in grey. **/
-  border-radius: 8px; /** Set side of title looks sleek. **/
-  margin: 5px;  /** set all 4 side in 5px (Look's good for me) **/
-  border: 1px solid black; /** Set side thickness. **/
-  border-radius: 8px; /** Set side of title looks sleek then sleek. **/
-  padding: 15px;
-  display: flex; /** display in flex **/
-}
-.back{
-  position:absolute;
-  z-index: 1;
-  left: 35px;
-  top:25px;
-}
-.front{
-  position:absolute;
-  z-index: 2;
-  left: 20px;
-  top:15px;
-}
-.WebIDName{
-  position:absolute;
-  z-index: 2;
-  left: 150px;
-  top:25px;
-}
-#tt1{
-  position:absolute;
-  z-index: 2;
-  left: 400px;
-  top:25px;
-}
-#tt2{
-  position:absolute;
-  z-index: 2;
-  left: 520px;
-  top:25px;
-}
-#tt3{
-  position:absolute;
-  z-index: 2;
-  left: 620px;
-  top:25px;
-}
-.video-container {
-position: absolute;
-top: 0;
-bottom: 0;
-width: 99%;
-height: 100%; 
-overflow: hidden;
-z-index: -1;
-
+.hero h1 span {
+  color: var(--accent);
 }
 
-.video-container video {
-/* Make video to at least 100% wide and tall */
-min-width: 99%; 
-min-height: 100%; 
+.hero-copy {
+  max-width: 520px;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.6;
+}
 
-/* Setting width & height to auto prevents the browser from stretching or squishing the video */
-width: auto;
-height: auto;
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
 
-/* Center the video */
-position: absolute;
-top: 50%;
-left: 50%;
-transform: translate(-50%,-50%);
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: 180ms ease;
 }
-.ReadMore{
-background-color: #333333;
-border: none;
-color: white;
-padding: 15px 32px;
-text-align: center;
-text-decoration: none;
-display: inline-block;
-font-size: 16px;
-margin: 4px 2px;
-cursor: pointer;
-transition-duration: 0.4s;
+
+.primary-button {
+  color: #082f49;
+  background: var(--accent);
+  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.18);
 }
-.ReadMore:hover {
-background-color: rgba(0,0,0,0.5);
-border: 1px solid #333333;
-color: white;
+
+.secondary-button {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
 }
-.AboutTitle{
-  text-align: center;
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    top: 10px;
+    width: calc(100% - 20px);
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .nav-links {
+    margin-left: auto;
+  }
+
+  .nav-links a {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  .nav-social {
+    display: none;
+  }
+
+  .hero-content {
+    width: calc(100% - 40px);
+  }
+
+  .hero-overlay {
+    background: linear-gradient(90deg, rgba(9, 14, 26, 0.9), rgba(9, 14, 26, 0.42));
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
